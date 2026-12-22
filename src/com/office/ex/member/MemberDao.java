@@ -118,7 +118,10 @@ public class MemberDao { // SQL연동
 
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 
-			String sql = "insert into tbl_member(memPw, memMail, memPhone, memId) " + "value(?, ?, ?, ?)";
+			String sql = "update tbl_member"
+						+ "set memPw = ?, memMail = ?, memPhone = ? "
+						+ "where memId = ?";
+						
 
 			pstmt = conn.prepareStatement(sql);
 
@@ -144,9 +147,51 @@ public class MemberDao { // SQL연동
 			} catch (Exception e2) {
 				e2.printStackTrace();
 
+			} 
+
+		}
+		
+		return result;
+		
+	}
+	public int deleteMember(MemberDto memberDto) {		// 회원탈퇴
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int result = 0;
+		
+		try {
+			Class.forName(DRIVER);
+
+			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			String sql = "delete from tbl_member where memId = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1,memberDto.getMemId());
+			
+			result = pstmt.executeUpdate();
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		} finally {
+			try {
+				if (pstmt != null)
+					pstmt.close();
+				if (conn != null)
+					conn.close();
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			
 			}
 
 		}
+		return result;
+		
 	}
+		
 
 }
