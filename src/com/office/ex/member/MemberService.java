@@ -6,8 +6,36 @@ public class MemberService {
 	
 	public int signup(MemberDto memberDto) {
 		
-		memberDao.insertNewMember(memberDto)
+		int result = memberDao.insertNewMember(memberDto);
 		
+		
+		return result;
+	
+	}
+	
+	public MemberDto signin(MemberDto memberDto) {
+		
+		MemberDto result = memberDao.selectMemberBymemIdANDMemPw(memberDto);
+		
+		return result;
+		
+	}
+	
+	public int update(MemberDto memberDto) {
+		
+		int result = memberDao.updateMember(memberDto);
+		
+		
+		return result;
+		
+	}
+	
+	public int delete(MemberDto memberDto) {
+		
+		int result = memberDao.deleteMember(memberDto);
+		
+		
+		return result;
 		
 	}
 

@@ -118,7 +118,7 @@ public class MemberDao { // SQL연동
 
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 
-			String sql = "update tbl_member"
+			String sql = "update tbl_member "
 						+ "set memPw = ?, memMail = ?, memPhone = ? "
 						+ "where memId = ?";
 						
